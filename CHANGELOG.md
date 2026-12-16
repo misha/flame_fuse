@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.1.1
+
+* new: Upgrade to latest Flame (1.38.2).
+* fix: Several issues relating to pointers, hovers.
+
 ## 3.0.3
 
 * fix: Rename internal members of the various tap fuse mixins such that they may be composed successfully.
