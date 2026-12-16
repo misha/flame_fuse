@@ -14,6 +14,8 @@ mixin FusePointers on Fuse, PointerMoveCallbacks {
   @override
   @mustCallSuper
   void onPointerMove(PointerMoveEvent event) {
+    super.onPointerMove(event);
+
     for (final fn in _moveFns) {
       fn(event);
     }
@@ -22,6 +24,8 @@ mixin FusePointers on Fuse, PointerMoveCallbacks {
   @override
   @mustCallSuper
   void onPointerMoveStop(PointerMoveEvent event) {
+    super.onPointerMoveStop(event);
+
     for (final fn in _stopFns) {
       fn(event);
     }

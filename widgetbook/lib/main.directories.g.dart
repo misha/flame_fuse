@@ -13,6 +13,8 @@
 
 import 'package:flame_fuse_widgetbook/stories/demos/bouncing_balls.dart'
     as _flame_fuse_widgetbook_stories_demos_bouncing_balls;
+import 'package:flame_fuse_widgetbook/stories/demos/hovering_squares.dart'
+    as _flame_fuse_widgetbook_stories_demos_hovering_squares;
 import 'package:flame_fuse_widgetbook/stories/demos/spinning_square.dart'
     as _flame_fuse_widgetbook_stories_demos_spinning_square;
 import 'package:widgetbook/widgetbook.dart' as _widgetbook;
@@ -25,6 +27,11 @@ final directories = <_widgetbook.WidgetbookNode>[
         name: 'Bouncing Balls',
         builder: _flame_fuse_widgetbook_stories_demos_bouncing_balls
             .buildBouncingBallsDemo,
+      ),
+      _widgetbook.WidgetbookUseCase(
+        name: 'Hovering Squares',
+        builder: _flame_fuse_widgetbook_stories_demos_hovering_squares
+            .buildHoveringSquaresDemo,
       ),
       _widgetbook.WidgetbookUseCase(
         name: 'Spinning Square',

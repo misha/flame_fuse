@@ -5,6 +5,7 @@ import 'package:flame_fuse/src/core.dart';
 
 typedef FuseHoverEnterFn = Function();
 typedef FuseHoverExitFn = Function();
+typedef FuseHoverCancelFn = Function();
 typedef FuseHoverUpdateFn = Function(double dt);
 typedef FuseHoverEffectFn = Function()? Function();
 
@@ -12,6 +13,7 @@ typedef FuseHoverEffectFn = Function()? Function();
 mixin FuseHovers on Fuse, HoverCallbacks {
   final _enterFns = <FuseHoverEnterFn>[];
   final _exitFns = <FuseHoverExitFn>[];
+  final _cancelFns = <FuseHoverCancelFn>[];
 
   @override
   @mustCallSuper
@@ -25,6 +27,14 @@ mixin FuseHovers on Fuse, HoverCallbacks {
   @mustCallSuper
   void onHoverExit() {
     for (final fn in _exitFns) {
+      fn();
+    }
+  }
+
+  @override
+  @mustCallSuper
+  void onHoverCancel() {
+    for (final fn in _cancelFns) {
       fn();
     }
   }
@@ -42,6 +52,12 @@ void fuseHoverExit(FuseHoverExitFn fn) {
   component._exitFns.add(fn);
 }
 
+/// Calls [fn] when a pointer button is pressed while hovering over this component.
+void fuseHoverCancel(FuseHoverCancelFn fn) {
+  final component = fuseComponent<FuseHovers>();
+  component._cancelFns.add(fn);
+}
+
 /// Calls [fn] while hovering over this component.
 void fuseHoverUpdate(FuseHoverUpdateFn fn) {
   var enabled = false;
@@ -54,6 +70,10 @@ void fuseHoverUpdate(FuseHoverUpdateFn fn) {
     enabled = false;
   });
 
+  fuseHoverCancel(() {
+    enabled = false;
+  });
+
   fuseUpdate((dt) {
     if (enabled) {
       fn(dt);
@@ -63,7 +83,7 @@ void fuseHoverUpdate(FuseHoverUpdateFn fn) {
 
 /// Calls [fn] when hover enters this component.
 ///
-/// /// The [fn] may optionally return a cleanup function that is called when the hover exits.
+/// The [fn] may optionally return a cleanup function that is called when the hover exits or is canceled.
 void fuseHoverEffect(FuseHoverEffectFn fn) {
   Function()? cleanup;
 
@@ -72,6 +92,11 @@ void fuseHoverEffect(FuseHoverEffectFn fn) {
   });
 
   fuseHoverExit(() {
+    cleanup?.call();
+    cleanup = null;
+  });
+
+  fuseHoverCancel(() {
     cleanup?.call();
     cleanup = null;
   });

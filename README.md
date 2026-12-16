@@ -42,7 +42,7 @@ Additional `fuse*` functions become available if you also apply feature-specific
 | `Fuse`              | `fuseComponent`, `fuseGame`, `fuseCamera`, `fuseUpdate`, `fuseRemove`, `fuseResize`                                                  | Core fuses.                       |
 | `FuseCollisions`    | `fuseCollision`, `fuseCollisionPoints`, `fuseCollisionStart`, `fuseCollisionEnd`, `fuseCollisionEffect`, `fuseCollisionEffectPoints` | Fuses related to collisions.      |
 | `FuseDrags`         | `fuseDragStart`, `fuseDragUpdate`, `fuseDragEnd`, `fuseDragCancel`, `fuseDragEffect`                                                 | Fuses related to dragging.        |
-| `FuseHovers`        | `fuseHoverEnter`, `fuseHoverExit`, `fuseHoverUpdate`                                                                                 | Fuses related to hovers.          |
+| `FuseHovers`        | `fuseHoverEnter`, `fuseHoverExit`, `fuseHoverCancel`, `fuseHoverUpdate`                                                              | Fuses related to hovers.          |
 | `FuseKeys`          | `fuseKeyEvent`                                                                                                                       | Fuses related to keys.            |
 | `FuseGameKeys`      | `fuseGameKeyEvent`                                                                                                                   | Fuses related to keys for `Game`. |
 | `FusePointers`      | `fusePointerMove`, `fusePointerMoveStop`                                                                                             | Fuses related to pointers.        |
