@@ -7,6 +7,7 @@ analyzer:
     prefer_function_declarations_over_variables: ignore
   exclude:
     - "**/*.g.dart"
+    - build/**
 linter:
   rules:
     avoid_print: false

@@ -6,9 +6,9 @@ environment:
   sdk: ^3.11.1
   flutter: ">=3.41.4"
 dependencies:
-  flame: ^1.37.0
+  flame: ^1.38.2
   flutter:
     sdk: flutter
 dev_dependencies:
-  flame_lint: ^1.4.3
+  flame_lint: ^1.4.4
   flutter_lints: ^6.0.0

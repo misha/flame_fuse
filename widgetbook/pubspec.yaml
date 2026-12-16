@@ -6,21 +6,21 @@ environment:
   sdk: ^3.11.1
   flutter: ">=3.41.4"
 dependencies:
-  flame: ^1.36.0
+  flame: ^1.38.2
   flame_fuse:
     path: ../
   flutter:
     sdk: flutter
-  url_launcher: ^6.3.2
-  widgetbook: ^3.20.2
-  widgetbook_annotation: ^3.9.0
+  url_launcher: ^6.3.3
+  widgetbook: ^3.25.0
+  widgetbook_annotation: ^3.11.0
 dev_dependencies:
-  build_runner: ^2.12.2
-  flame_lint: ^1.4.3
+  build_runner: ^2.16.1
+  flame_lint: ^1.4.4
   flutter_lints: ^6.0.0
   flutter_test:
     sdk: flutter
-  widgetbook_generator: ^3.20.1
+  widgetbook_generator: ^3.24.0
 flutter:
   uses-material-design: true
 scripts:
